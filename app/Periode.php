@@ -20,4 +20,9 @@ class Periode extends Model
     {
         return $this->hasMany('App\PemakaianBahan', 'periode_id');
     }
+
+    public function bebasLaboratoriums()
+    {
+        return $this->hasMany('App\BebasLaboratorium', 'periode_id_periode', 'id_periode');
+    }
 }

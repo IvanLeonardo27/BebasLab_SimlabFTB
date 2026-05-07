@@ -46,19 +46,14 @@ class HomeController extends Controller
         // }
 
         if (Auth::user()->koordinator) {
-            Log::info('saya adalah koordinator');
             return redirect()->route('alat.index');
         } elseif (Auth::user()->kalab) {
-            Log::info('saya adalah kalab');
             return redirect()->route('alat.index');
         } elseif (Auth::user()->laboran) {
-            Log::info('saya adalah laboran');
             return redirect()->route('alat.index');
         } elseif (Auth::user()->admin) {
-            Log::info('saya adalah admin');
             return redirect()->route('lainnya.keperluan.index');
         } elseif (Auth::user()->pelanggan) {
-            Log::info('saya adalah pelanggan');
             return redirect()->route('alat.index');
         }
 

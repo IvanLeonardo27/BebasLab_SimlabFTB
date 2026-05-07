@@ -21,7 +21,7 @@ class AlatController extends Controller
      */
     public function index()
     {
-        Log::info('saya masuk ke alat controller');
+
         if (!auth()->user()->laboran && !auth()->user()->pelanggan && !auth()->user()->koordinator && !auth()->user()->kalab)
             return response()->view('errors.403');
 

@@ -10,6 +10,9 @@
 | contains the "web" middleware group. Now create something great!
 |
 */
+
+use App\BebasLaboratorium;
+use App\Http\Controllers\BebasLaboratoriumController;
 use Illuminate\Support\Facades\Route as Route;
 use Illuminate\Support\Facades\Auth;
 
@@ -148,6 +151,18 @@ Route::get('accKalab/alat/{id}/{pelanggan}/{keperluan}/{periode}', 'PeminjamanAl
 //Laporan Pemakaian Bahan
 Route::get('laporan-pemakaian-bahan/', 'PemakaianBahanController@laporan');
 Route::get('laporan-pemakaian-bahan/laporanku', 'PemakaianBahanController@laporanku');
+
+//Bebas Laboratorium
+Route::get('bebas-lab/', 'BebasLaboratoriumController@laporan');
+Route::get('/bebas-lab/{kode_pelanggan}', 'BebasLaboratoriumController@getByPelanggan');
+Route::get('/bebas-lab/detail/{id}', [BebasLaboratoriumController::class, 'getDetail']);
+Route::post('/bebas-lab/acc-laboran', [BebasLaboratoriumController::class, 'accLaboran']);
+Route::post('/bebas-lab/acc-kalab', [BebasLaboratoriumController::class, 'accKalab']);
+// Route::get('bebas-lab/data', 'BebasLaboratoriumController@getData');
+// Route::get('bebas-lab/pelanggan-list', 'BebasLaboratoriumController@getPelangganList');
+// Route::get('bebas-lab/checklists/{id}', 'BebasLaboratoriumController@getChecklists');
+// Route::post('bebas-lab/laboran-checklist/update', 'BebasLaboratoriumController@updateLaboranChecklist');
+// Route::post('bebas-lab/kalab-checklist/update', 'BebasLaboratoriumController@updateKalabChecklist');
 
 Route::get('pemakaian-bahan/{id}/{tglmulai}/{tglakhir}', 'PemakaianBahanController@show');
 Route::get('pemakaian-bahan/pernota/{id}/{tglmulai}/{tglakhir}', 'PemakaianBahanController@showPernota');

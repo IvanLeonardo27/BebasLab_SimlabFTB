@@ -50,4 +50,9 @@ class Laboran extends Model
     {
         return $this->belongsTo('App\Pejabat', 'kalab');
     }
+
+    public function bebasLaboratoriums()
+    {
+        return $this->hasMany('App\BebasLaboratorium', 'laborans_kode_laboran', 'kode_laboran');
+    }
 }
